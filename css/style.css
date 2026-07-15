@@ -1,0 +1,244 @@
+/* ==========================================================================
+   COMING SOON OVERLAY (Apple/Xiaomi Premium Style)
+   ========================================================================== */
+
+/* Prevent scroll on the main site when overlay is active */
+body.overlay-active {
+    overflow: hidden;
+}
+
+/* Background Blur & Darkened Backdrop wrapper */
+#coming-soon-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(18, 18, 19, 0.65); /* Dark transparent overlay */
+    backdrop-filter: blur(8px); /* Soft backdrop blur (6px-10px) */
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 10000; /* Stays above everything, including sticky navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                visibility 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fade-out class applied via JavaScript */
+#coming-soon-backdrop.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Glassmorphism Centered Card */
+.coming-soon-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 520px;
+    padding: 48px 40px;
+    text-align: center;
+    transform: translateY(0);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Brand Logo Layout */
+.cs-brand {
+    margin-bottom: 24px;
+}
+
+.cs-logo {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1d1d1f;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.cs-logo span {
+    color: #FF6900; /* Xiaomi Orange */
+}
+
+/* Text Content Hierarchy */
+.cs-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #FF6900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.cs-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1d1d1f;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.cs-subtitle {
+    font-size: 1.05rem;
+    color: #424245;
+    margin-bottom: 32px;
+    font-weight: 400;
+}
+
+/* Info Details Block (Address & Phone) */
+.cs-info-box {
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 32px;
+    text-align: left;
+}
+
+.cs-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cs-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.cs-info-icon {
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.cs-info-text {
+    font-size: 0.9rem;
+    color: #1d1d1f;
+    line-height: 1.4;
+}
+
+.cs-info-text strong {
+    font-weight: 600;
+    color: #86868b;
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+/* Buttons Stack Container */
+.cs-buttons-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Primary Action Button */
+.cs-btn-primary {
+    background: #FF6900;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 50px;
+    padding: 14px 28px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 8px 24px rgba(255, 105, 0, 0.25);
+}
+
+.cs-btn-primary:hover {
+    background: #e05c00;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 105, 0, 0.35);
+}
+
+/* Secondary Actions Container */
+.cs-buttons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cs-btn-social {
+    background: rgba(29, 29, 31, 0.05);
+    color: #1d1d1f;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+}
+
+.cs-btn-social:hover {
+    background: rgba(29, 29, 31, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Dark mode adaptability for the card */
+.dark-theme .coming-soon-card {
+    background: rgba(28, 28, 30, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f5f5f7;
+}
+
+.dark-theme .cs-logo,
+.dark-theme .cs-title,
+.dark-theme .cs-info-text {
+    color: #ffffff;
+}
+
+.dark-theme .cs-subtitle {
+    color: #a1a1a6;
+}
+
+.dark-theme .cs-info-box {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.dark-theme .cs-btn-social {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.dark-theme .cs-btn-social:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Responsive Scaling */
+@media (max-width: 480px) {
+    .coming-soon-card {
+        padding: 32px 24px;
+        border-radius: 20px;
+    }
+    .cs-title {
+        font-size: 2rem;
+    }
+}
